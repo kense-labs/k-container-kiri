@@ -7,12 +7,12 @@ import .val;
 import .http;
 
 struct Endpoint {
-    is_unix: bool = true,
-    is_pipe: bool = false,
+    is_unix:   bool      = true,
+    is_pipe:   bool      = false,
     unix_path: u8[..512] = "",
-    tcp_host: u8[..256] = "",
-    tcp_port: i32 = 2375,
-    raw_uri: u8[..512] = "",
+    tcp_host:  u8[..256] = "",
+    tcp_port:  i32       = 2375,
+    raw_uri:   u8[..512] = "",
 }
 
 fn parse_endpoint(uri: const u8[:]) -> Endpoint, bool {
@@ -96,8 +96,7 @@ fn api_request(ep: const Endpoint&, method: const u8[:], path: const u8[:],
     let sock = connect(ep);
     if sock <= 0 { return -1; }
     defer net::close(sock);
-    if !net::set_timeout(sock,5000,5000){return -1;}
+    if !net::set_timeout(sock, 5000, 5000) { return -1; }
     let host = if ep.is_unix || ep.is_pipe { "localhost" } else { ep.tcp_host[..] };
     return http::request_on_sock(sock, method, path, host, content_type, extra_headers, body, resp_headers, resp_body);
 }
-

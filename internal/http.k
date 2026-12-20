@@ -142,8 +142,8 @@ fn decode_chunked(raw: const u8[:], out: u8[>..]&) -> bool {
 // Read HTTP response headers and body from connected socket `sock` (assumes Connection: close or Content-Length/chunked).
 // Returns HTTP status code, or -1 on network/protocol error.
 fn read_response(sock: i64, resp_headers: u8[>..]&, resp_body: u8[>..]&) -> i32 {
-    var raw: u8[>..] = [];
-    var hdr_end: i64 = -1;
+    var raw:     u8[>..] = [];
+    var hdr_end: i64     = -1;
     loop {
         let n = net::read(sock, raw, 65536);
         if n < 0 { return -1; }
@@ -252,4 +252,3 @@ fn request_on_sock(sock: i64, method: const u8[:], target: const u8[:], host: co
     }
     return read_response(sock, resp_headers, resp_body);
 }
-
