@@ -90,7 +90,7 @@ fn connect(ep: const Endpoint&) -> i64 {
     return net::connect_tcp(ep.tcp_host[..], ep.tcp_port, 10000);
 }
 
-fn api_request(ep: const Endpoint&, method: const u8[:], path: const u8[:],
+inline fn api_request(ep: const Endpoint&, method: const u8[:], path: const u8[:],
                content_type: const u8[:], extra_headers: const u8[:], body: const u8[:],
                resp_headers: u8[>..]&, resp_body: u8[>..]&) -> i32 {
     let sock = connect(ep);

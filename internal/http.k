@@ -6,7 +6,7 @@ import .val;
 
 // ---- URL encoding / decoding ----
 
-fn is_unreserved(c: u8) -> bool {
+inline fn is_unreserved(c: u8) -> bool {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
            (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~';
 }
@@ -24,7 +24,7 @@ fn url_encode(s: const u8[:], out: u8[>..]&) {
     }
 }
 
-fn hex_val(c: u8) -> i32 {
+inline fn hex_val(c: u8) -> i32 {
     if c >= '0' && c <= '9' { return c - '0'; }
     if c >= 'a' && c <= 'f' { return c - 'a' + 10; }
     if c >= 'A' && c <= 'F' { return c - 'A' + 10; }
@@ -227,7 +227,7 @@ fn read_response(sock: i64, resp_headers: u8[>..]&, resp_body: u8[>..]&) -> i32 
 }
 
 // Perform a full HTTP/1.1 request over an already-connected socket `sock`.
-fn request_on_sock(sock: i64, method: const u8[:], target: const u8[:], host: const u8[:],
+inline fn request_on_sock(sock: i64, method: const u8[:], target: const u8[:], host: const u8[:],
                    content_type: const u8[:], extra_headers: const u8[:], body: const u8[:],
                    resp_headers: u8[>..]&, resp_body: u8[>..]&) -> i32 {
     var req: u8[>..] = [];

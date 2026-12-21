@@ -3,7 +3,7 @@ import std;
 import .internal.kiri;
 import .internal.val;
 struct Engine { endpoint: kiri::Endpoint = kiri::Endpoint { .. }, version: u8[..128] = "" }
-fn kiri_diagnostic(rc: i64) -> const u8[:] {
+inline fn kiri_diagnostic(rc: i64) -> const u8[:] {
     let errors = ["ok", "invalid endpoint", "transport error", "not a Kiri engine", "invalid image", "create failed", "start failed", "wait failed", "cleanup failed"];
     if rc < 0 || rc >= errors.len { return "unknown error"; } return errors[rc];
 }
@@ -15,7 +15,7 @@ fn recognize(code: i64, body: const u8[:], out: Engine&) -> i64 {
     if version.len == 0 || version.len > 128 { return 3; }
     out.version = version; return 0;
 }
-fn request(engine: const Engine&, method: const u8[:], path: const u8[:], payload: const u8[:], data: u8[>..]&) -> i64 {
+inline fn request(engine: const Engine&, method: const u8[:], path: const u8[:], payload: const u8[:], data: u8[>..]&) -> i64 {
     var headers = str(""); data.clear();
     return kiri::api_request(engine.endpoint, method, path, "application/json", "", payload, headers, data);
 }
@@ -61,7 +61,7 @@ fn run_once(engine: const Engine&, image: const u8[:], status: i64&) -> i64 {
     let removed = request(engine, "DELETE", remove, "", data);
     return complete(rc, removed, result, status);
 }
-fn complete(rc: i64, removed: i64, result: i64, status: i64&) -> i64 {
+inline fn complete(rc: i64, removed: i64, result: i64, status: i64&) -> i64 {
     if removed != 204 { return 8; }
     if rc == 0 && result < 0 { return 7; }
     if rc == 0 { status = result; } return rc;
